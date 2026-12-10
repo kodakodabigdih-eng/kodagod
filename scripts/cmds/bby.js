@@ -168,6 +168,21 @@ module.exports.onReply = async ({ api, event }) => {
                 "pinagpapawisan na to",
                 "sopa mo daliri ko",
                 "ona malangis ka nga",
+                "wag ka mapagod pls huh",
+                "game na 👺😈👿👿🔥🔥🔥🔥",
+                "demon mode on 👺😈😈👿👿👿🔥🔥",
+                "TTKO NAMAN NEXT MO IDOGMODE",
+                "TRYMO NAMAN MAG MAKTOL SA TTKO", 
+                "WAGKA MATULOG HOY PLS LANG",
+                "pwede ba bawasan mo fats mo😢😪",
+                "ligo nga trymo😂😂🙏🙏",
+                "ona dick rider ka",
+                "luhod ka muna 😈😈",
+                "dila mo kuko koh sa paa",
+                "bisugo kah", 
+                "magwawala na toh yare kau 🙏😢🥺",
+                "wag ka magdabog pls 🙏😢🥺",
+                "baket nag iinaso to 🙏😢🥺",
             ];
 
             
@@ -241,6 +256,21 @@ module.exports.onChat = async ({ api, event }) => {
                 "pinagpapawisan na to",
                 "sopa mo daliri ko",
                 "ona malangis ka nga",
+                "wag ka mapagod pls huh",
+                "game na 👺😈👿👿🔥🔥🔥🔥",
+                "demon mode on 👺😈😈👿👿👿🔥🔥",
+                "TTKO NAMAN NEXT MO IDOGMODE",
+                "TRYMO NAMAN MAG MAKTOL SA TTKO", 
+                "WAGKA MATULOG HOY PLS LANG",
+                "pwede ba bawasan mo fats mo😢😪",
+                "ligo nga trymo😂😂🙏🙏",
+                "ona dick rider ka",
+                "luhod ka muna 😈😈",
+                "dila mo kuko koh sa paa",
+                "bisugo kah", 
+                "magwawala na toh yare kau 🙏😢🥺",
+                "wag ka magdabog pls 🙏😢🥺",
+                "baket nag iinaso to 🙏😢🥺",
             ];
 
             
