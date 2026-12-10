@@ -244,7 +244,7 @@ module.exports.onChat = async ({ api, event }) => {
             ];
 
             
-                const response = randomMessage[Math.floor(Math.random() * randomMessage.length)];
+                const babyMessage = randomMessage[Math.floor(Math.random() * randomMessage.length)];
                 return await api.sendMessage(babyMessage, event.threadID, (err, info) => {
                     if (!err) {
                         global.GoatBot.onReply.set(info.messageID, {
