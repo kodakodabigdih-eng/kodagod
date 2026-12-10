@@ -122,7 +122,9 @@ module.exports.onStart = async ({ api, event, args, usersData }) => {
                     author: event.senderID,
                     text: response
                 });
+                api.setMessageReaction("😆", info.messageID, () => {}, true);
             }
+           
         }, event.messageID);
 
     } catch (err) {
@@ -130,6 +132,7 @@ module.exports.onStart = async ({ api, event, args, usersData }) => {
         api.sendMessage(`${err.response?.data || err.message}`, event.threadID, event.messageID);
     }
 };
+       
 
 module.exports.onReply = async ({ api, event }) => {
     if (event.type !== "message_reply") return;
