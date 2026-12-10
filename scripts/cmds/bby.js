@@ -134,9 +134,44 @@ module.exports.onStart = async ({ api, event, args, usersData }) => {
 module.exports.onReply = async ({ api, event }) => {
     if (event.type !== "message_reply") return;
     try {
-        const text = event.body?.toLowerCase() || "";
-        const attachments = event.attachments || [];
-        const response = (await axios.post(`${await baseApiUrl()}/api/baby?text=${encodeURIComponent(text)}&font=3`, { attachments })).data.reply;
+        const randomMessage = [
+                "walang mapapagod hoy ",
+                "hanap ka na sasalo sayo",
+                "sopa mo 50 inch arabic dih ni boss koda mo",
+                "tulugan mo ko sige aso ka",
+                "wagmo kame tahulan hoy",
+                "gawin kitang punching bag hoy",
+                "pero aso ka",
+                "exercise ka para bawas taba mo",
+                "pero sosopaen mo ttko?",
+                "aso ka nga ni koda",
+                "koda  owns you dawg",
+                "namamawis na si taba o",
+                "dogmode ka jan",
+                "ge dabog ka lang aso ko",
+                "kain mo paa ko",
+                "pagod na daliri mo taba?",
+                "kain kah grabah",
+                "bigatan mo pa",
+                "sabay ka kung kaya mo",
+                "sabayan mo nga to",
+                "bilisan mo aso",
+                "bigat na bigat si taba o",
+                "testing ka saken doggo",
+                "maktol ka jan taba",
+                "gumitna ka oi tabingi na gc",
+                "wag ka lumamya sa boyat ko huh",
+                "ako lang to god mo huh",
+                "pst tignan mo ko sa mata (⊙_⊙)",
+                "gangbang ko kayo mama mo",
+                "tolongges to", 
+                "pinagpapawisan na to",
+                "sopa mo daliri ko",
+                "ona malangis ka nga",
+            ];
+
+            
+                const response = randomMessage[Math.floor(Math.random() * randomMessage.length)];
 
         api.sendMessage(response, event.threadID, (err, info) => {
             if (!err) {
@@ -157,44 +192,59 @@ module.exports.onReply = async ({ api, event }) => {
 module.exports.onChat = async ({ api, event }) => {
     try {
         const body = event.body ? event.body.toLowerCase() : "";
-        const hasTrigger = mahmud.some(word => body.startsWith(word));
+        const prefix = global.GoatBot.config.prefix || "!";
 
-        if (event.type !== "message_reply" && hasTrigger) {
-            api.setMessageReaction("🪽", event.messageID, () => {}, true);
+        if (
+    event.senderID !== api.getCurrentUserID() &&
+    event.type !== "message_reply" &&
+    body &&
+    !body.startsWith(prefix)
+) {
+            api.setMessageReaction("", event.messageID, () => {}, true);
 
-            const text = body.replace(/^\S+\s*/, "");
+            const text = mahmud.some(word => body.startsWith(word))
+    ? body.replace(/^\S+\s*/, "")
+    : body;
             const attachments = event.attachments || [];
 
             const randomMessage = [
-                "আমাকে ডাকলে ,আমি কিন্তূ কিস করে দেবো😘 ",
-                "neo amr boss k message daw 01836298139",
-                "গোলাপ ফুল এর জায়গায় আমি দিলাম তোমায় মেসেজ",
-                "বলো কি বলবা, সবার সামনে বলবা নাকি?🤭🤏",
-                "𝗜 𝗹𝗼𝘃𝗲 𝘆𝗼𝘂__😘😘",
-                "𝗕𝗯𝘆 𝗕𝗯𝘆 না করে আমার বস মানে, MahMUD ,MahMUD ও তো করতে পারো😑?",
-                "আমার সোনার বাংলা, তারপরে লাইন কি? 🙈",
-                "🍺 এই নাও জুস খাও..!𝗕𝗯𝘆 বলতে বলতে হাপায় গেছো না 🥲",
-                "হটাৎ আমাকে মনে পড়লো 🙄",
-                "𝗕𝗯𝘆 বলে অসম্মান করচ্ছিছ,😰😿",
-                "𝗔𝘀𝘀𝗮𝗹𝗮𝗺𝘂𝗹𝗮𝗶𝗸𝘂𝗺 🐤🐤",
-                "আমি তোমার সিনিয়র আপু ওকে 😼সম্মান দেও🙁",
-                "খাওয়া দাওয়া করসো 🙄",
-                "এত কাছেও এসো না,প্রেম এ পরে যাবো তো 🙈",
-                "আরে আমি মজা করার mood এ নাই😒",
-                "𝗛𝗲𝘆 𝗛𝗮𝗻𝗱𝘀𝗼𝗺𝗲 বলো 😁😁",
-                "আরে Bolo আমার জান, কেমন আসো? 😚",
-                "একটা BF খুঁজে দাও 😿",
-                "oi mama ar dakis na pilis 😿",
-                "amr JaNu lagbe,Tumi ki single aso?",
-                "আমাকে না দেকে একটু পড়তেও বসতে তো পারো 🥺🥺",
-                "তোর বিয়ে হয় নি 𝗕𝗯𝘆 হইলো কিভাবে,,🙄",
-                "আজ একটা ফোন নাই বলে রিপ্লাই দিতে পারলাম না_🙄",
-                "চৌধুরী সাহেব আমি গরিব হতে পারি😾🤭 -কিন্তু বড়লোক না🥹 😫",
-                "আমি অন্যের জিনিসের সাথে কথা বলি না__😏ওকে"
+                "walang mapapagod hoy ",
+                "hanap ka na sasalo sayo",
+                "sopa mo 50 inch arabic dih ni boss koda mo",
+                "tulugan mo ko sige aso ka",
+                "wagmo kame tahulan hoy",
+                "gawin kitang punching bag hoy",
+                "pero aso ka",
+                "exercise ka para bawas taba mo",
+                "pero sosopaen mo ttko?",
+                "aso ka nga ni koda",
+                "koda  owns you dawg",
+                "namamawis na si taba o",
+                "dogmode ka jan",
+                "ge dabog ka lang aso ko",
+                "kain mo paa ko",
+                "pagod na daliri mo taba?",
+                "kain kah grabah",
+                "bigatan mo pa",
+                "sabay ka kung kaya mo",
+                "sabayan mo nga to",
+                "bilisan mo aso",
+                "bigat na bigat si taba o",
+                "testing ka saken doggo",
+                "maktol ka jan taba",
+                "gumitna ka oi tabingi na gc",
+                "wag ka lumamya sa boyat ko huh",
+                "ako lang to god mo huh",
+                "pst tignan mo ko sa mata (⊙_⊙)",
+                "gangbang ko kayo mama mo",
+                "tolongges to", 
+                "pinagpapawisan na to",
+                "sopa mo daliri ko",
+                "ona malangis ka nga",
             ];
 
-            if (!text && attachments.length === 0) {
-                const babyMessage = randomMessage[Math.floor(Math.random() * randomMessage.length)];
+            
+                const response = randomMessage[Math.floor(Math.random() * randomMessage.length)];
                 return await api.sendMessage(babyMessage, event.threadID, (err, info) => {
                     if (!err) {
                         global.GoatBot.onReply.set(info.messageID, {
@@ -206,21 +256,11 @@ module.exports.onChat = async ({ api, event }) => {
                         });
                     }
                 }, event.messageID);
-            }
+           
 
-            const response = (await axios.post(`${await baseApiUrl()}/api/baby?text=${encodeURIComponent(text)}&font=3`, { attachments })).data.reply;
+            
 
-            return await api.sendMessage(response, event.threadID, (err, info) => {
-                if (!err) {
-                    global.GoatBot.onReply.set(info.messageID, {
-                        commandName: module.exports.config.name,
-                        type: "reply",
-                        messageID: info.messageID,
-                        author: event.senderID,
-                        text: response
-                    });
-                }
-            }, event.messageID);
+            
         }
     } catch (err) {
         console.error(err);
