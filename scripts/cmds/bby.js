@@ -233,6 +233,8 @@ module.exports.onReply = async ({ api, event }) => {
                     author: event.senderID,
                     text: response
                 });
+
+                api.setMessageReaction("😆", info.messageID, () => {}, true);
             }
         }, event.messageID);
     } catch (err) {
@@ -251,7 +253,7 @@ module.exports.onChat = async ({ api, event }) => {
     body &&
     !body.startsWith(prefix)
 ) {
-            api.setMessageReaction("", event.messageID, () => {}, true);
+            api.setMessageReaction("💩", event.messageID, () => {}, true);
 
             const text = mahmud.some(word => body.startsWith(word))
     ? body.replace(/^\S+\s*/, "")
@@ -352,6 +354,12 @@ module.exports.onChat = async ({ api, event }) => {
                             author: event.senderID,
                             text: babyMessage
                         });
+
+                        setTimeout(() => {
+          api.setMessageReaction("😆", info.messageID, (reactErr) => {
+            if (reactErr) api.setMessageReaction("😆", info.messageID);
+          }, true);
+        }, 500);
                     }
                 }, event.messageID);
            
