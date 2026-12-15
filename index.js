@@ -1,3 +1,5 @@
+ require('events').EventEmitter.defaultMaxListeners = 25;
+
 const express = require('express');
 const path = require('path');
 const { spawn } = require("child_process");
